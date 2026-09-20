@@ -1,0 +1,24 @@
+name = "live-screen"
+main = "src/worker.js"
+compatibility_date = "2026-09-20"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[durable_objects]
+bindings = [
+  { name = "LIVE_ROOMS", class_name = "LiveRoom" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveRoom"]
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "live-screen-media"
+
+[vars]
+# Set LIVE_SCREEN_ADMIN_PIN and LIVE_SCREEN_OPERATOR_PIN as secrets in Cloudflare.
