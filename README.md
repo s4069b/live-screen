@@ -1,10 +1,16 @@
 # Live Screen
 
-Live Screen is a web-based presentation controller and congregation-facing display built for **Cloudflare Workers**, **Durable Objects**, and **Cloudflare R2**.
+Live Screen is a web-based presentation controller and congregation-facing display built for **Cloudflare Workers**, **Durable Objects**, and **Cloudflare R2**. It is intended to serve up lyrics to internet connected mobile devices. Original target was for outdoor carols without a physical screen - for song words, images and even (soundless) video. 
+
+Build a service in OpenLP (or using the OpenLP service planner), import the service - and "project" to mobiles. The operator (or operators) can advance slides, blank screen etc. 
+
+There is also the option to have a landing screen with a link-tree (eg. carols details, Christmas day services, contact details etc) from which the user can select the live screen. 
+
+
 
 It provides:
 
-- A live congregation-facing screen.
+- A live congregation-facing screen (for display on hand-held devices, connected to the internet).
 - Administrator and operator control modes.
 - Service import/export.
 - Theme and landing-page configuration.
