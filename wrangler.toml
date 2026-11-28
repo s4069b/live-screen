@@ -1,6 +1,6 @@
 name = "live-screen"
 main = "src/worker.js"
-compatibility_date = "2026-09-20"
+compatibility_date = "2026-09-18"
 
 [assets]
 directory = "./dist"

@@ -1,12 +1,13 @@
-# Security notes
+# Live Screen security/integrity notes
 
-- `LIVE_SCREEN_ADMIN_PIN` and `LIVE_SCREEN_OPERATOR_PIN` must be stored as Cloudflare secrets.
-- Do not commit PINs, credentials, `.dev.vars`, Wrangler state or Cloudflare account data.
-- PIN verification produces a short-lived signed session token. The PIN is not reused as the API/WebSocket credential.
-- Administrator-only operations are enforced server-side.
-- Operator requests are restricted to presentation operations for the existing service.
-- Operators cannot replace the current service.
-- Viewer access is intentionally unauthenticated.
-- SVG uploads are rejected.
-- Upload size limits are enforced server-side.
+- Set `LIVE_SCREEN_ADMIN_PIN` and `LIVE_SCREEN_OPERATOR_PIN` as Cloudflare secrets.
+- The legacy `LIVE_SCREEN_PIN` secret is no longer accepted.
+- PIN verification returns a short-lived signed session token; the PIN is not reused as the API/WebSocket credential.
+- Administrator-only operations are enforced server-side: settings, slide-theme changes, blank-screen settings, media upload/cleanup, history access, service replacement/import and OpenLP export.
+- Controller WebSocket/API state updates are restricted to presentation state, lyrics/verse-order changes, Bible split settings and image slideshow settings for the existing service.
+- Controller requests cannot replace the current service.
+- The separate Owner role and Owner PIN authentication endpoint have been removed. The legacy `LIVE_SCREEN_OWNER_PIN` secret is temporarily retained as an input to session signing so existing Admin/Controller sessions are not invalidated by this update; it is no longer an authentication method.
+- Media cleanup protects media referenced by the current service and retained history and also protects unreferenced uploads less than 30 minutes old.
+- SVG uploads are rejected. Image uploads are limited to 50 MB; video uploads to 500 MB.
+- Viewer access remains unauthenticated.
 - Use HTTPS/WSS in production.
